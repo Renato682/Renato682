@@ -28,7 +28,7 @@ export function Hero() {
       className="relative flex min-h-[92svh] scroll-mt-24 items-center overflow-hidden px-5 pb-16 pt-28 sm:px-8"
     >
       <div aria-hidden="true" className="hero-glow" />
-      <motion.div
+      git <motion.div
         className="relative mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16"
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}

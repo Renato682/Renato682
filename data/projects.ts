@@ -36,15 +36,14 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Gestão clínica",
+    title: "BasicPython",
     description:
-      "Visão operacional com indicadores de atendimento, ocupação, desempenho financeiro e espera.",
-    image: "/projects/clinic-dashboard.svg",
-    imageAlt: "Gráfico de indicadores em um cartão verde",
-    category: "Dados & BI",
-    technologies: ["Power BI", "DAX", "SQL"],
-    repositoryUrl: "https://github.com/Renato682",
-    demoUrl: "https://example.com",
+      "Projeto educativo com exemplos comentados e exercícios para aprender os fundamentos da linguagem Python.",
+    image: "/projects/automation.svg",
+    imageAlt: "Símbolos de código em uma ilustração",
+    category: "Educação",
+    technologies: ["Python"],
+    repositoryUrl: "https://github.com/Renato682/BasicPython",
   },
   {
     title: "Automação contábil",
