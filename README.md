@@ -7,21 +7,8 @@ Portfólio responsivo feito com Next.js 16 (App Router), TypeScript, Tailwind CS
 - Node.js 20.9 ou superior
 - npm (ou outro gerenciador compatível)
 
-## Instalação e execução
-
-```bash
-npm install
-npm run dev
-```
-
-Abra [http://localhost:3000](http://localhost:3000). Para verificar tipos e gerar a versão de produção:
-
-```bash
-npm run typecheck
-npm run lint
-npm run build
-npm start
-```
+# Abra o site pelo link a seguir
+- https://renato682-5i55.vercel.app/
 
 ## Personalização
 
