@@ -47,7 +47,7 @@ export function Contact() {
                 LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </aside>
-          </div>
+git          </div>
         </Reveal>
       </div>
     </section>
