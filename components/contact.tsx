@@ -1,51 +1,8 @@
-"use client";
-
-import { useState } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { ArrowUpRight, LoaderCircle, Mail } from "lucide-react";
-import { contactSchema, type ContactFormValues } from "@/lib/contact";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 
 export function Contact() {
-  const [submissionMessage, setSubmissionMessage] = useState("");
-  const [submissionError, setSubmissionError] = useState(false);
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", message: "" },
-  });
-
-  async function onSubmit(values: ContactFormValues) {
-    setSubmissionMessage("");
-    setSubmissionError(false);
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const result: { message?: string; error?: string } = await response.json();
-      if (!response.ok) {
-        throw new Error(result.error ?? "Não foi possível enviar sua mensagem.");
-      }
-      setSubmissionMessage(result.message ?? "Mensagem enviada com sucesso.");
-      reset();
-    } catch (error) {
-      setSubmissionError(true);
-      setSubmissionMessage(
-        error instanceof Error
-          ? error.message
-          : "Não foi possível enviar sua mensagem. Tente novamente.",
-      );
-    }
-  }
-
   return (
     <section
       id="contato"
@@ -58,14 +15,14 @@ export function Contact() {
             id="contact-title"
             eyebrow="Vamos conversar?"
             title="Tem um projeto em mente?"
-            description="Conte um pouco sobre a sua ideia. Vou adorar saber mais."
+            description="Escolha o canal de sua preferência e vamos conversar."
             centered
           />
         </Reveal>
 
         <Reveal>
-          <div className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-ink/5 bg-paper shadow-soft dark:border-white/10 dark:bg-[#15151b] md:grid-cols-[0.8fr_1.2fr]">
-            <aside className="bg-[#efedff] p-7 dark:bg-accent/10 sm:p-9">
+          <div className="mx-auto max-w-xl overflow-hidden rounded-3xl border border-ink/5 bg-[#efedff] shadow-soft dark:border-white/10 dark:bg-accent/10">
+            <aside className="p-7 sm:p-9">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-accent shadow-sm dark:bg-white/10">
                 <Mail size={20} aria-hidden="true" />
               </span>
@@ -90,86 +47,6 @@ export function Contact() {
                 LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </aside>
-
-            <form className="space-y-5 p-7 sm:p-9" onSubmit={handleSubmit(onSubmit)} noValidate>
-              <div>
-                <label htmlFor="contact-name" className="form-label">
-                  Nome
-                </label>
-                <input
-                  id="contact-name"
-                  autoComplete="name"
-                  className="form-input"
-                  placeholder="Seu nome"
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? "contact-name-error" : undefined}
-                  {...register("name")}
-                />
-                {errors.name && (
-                  <p id="contact-name-error" className="form-error">
-                    {errors.name.message}
-                  </p>
-                )}
-              </div>
-              <div>
-                <label htmlFor="contact-email" className="form-label">
-                  E-mail
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  autoComplete="email"
-                  className="form-input"
-                  placeholder="voce@email.com"
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? "contact-email-error" : undefined}
-                  {...register("email")}
-                />
-                {errors.email && (
-                  <p id="contact-email-error" className="form-error">
-                    {errors.email.message}
-                  </p>
-                )}
-              </div>
-              <div>
-                <label htmlFor="contact-message" className="form-label">
-                  Mensagem
-                </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  className="form-input resize-y"
-                  placeholder="Como posso ajudar?"
-                  aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? "contact-message-error" : undefined}
-                  {...register("message")}
-                />
-                {errors.message && (
-                  <p id="contact-message-error" className="form-error">
-                    {errors.message.message}
-                  </p>
-                )}
-              </div>
-              <button type="submit" className="button-primary w-full sm:w-auto" disabled={isSubmitting}>
-                {isSubmitting ? (
-                  <>
-                    <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />
-                    Enviando...
-                  </>
-                ) : (
-                  <>
-                    Enviar mensagem <ArrowUpRight size={16} aria-hidden="true" />
-                  </>
-                )}
-              </button>
-              <p
-                className={`text-sm ${submissionError ? "text-red-600 dark:text-red-400" : "text-emerald-700 dark:text-emerald-400"}`}
-                role="status"
-                aria-live="polite"
-              >
-                {submissionMessage}
-              </p>
-            </form>
           </div>
         </Reveal>
       </div>
