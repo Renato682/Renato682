@@ -36,6 +36,17 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    title: "Detector de Fake News",
+    description:
+      "Pesquisa em PLN para detectar desinformação em português, comparando TF-IDF, Qwen com LoRA e BERTimbau.",
+    image: "/projects/fake-news.svg",
+    imageAlt: "Ilustração de análise de notícias e inteligência artificial",
+    category: "PLN & Machine Learning",
+    technologies: ["Python", "Transformers", "BERTimbau", "Qwen", "LoRA"],
+    repositoryUrl: "https://github.com/isaquesilvadata/pesquisa-fakenews-br",
+    featured: true,
+  },
+  {
     title: "BasicPython",
     description:
       "Projeto educativo com exemplos comentados e exercícios para aprender os fundamentos da linguagem Python.",
