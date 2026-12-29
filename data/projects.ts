@@ -14,7 +14,7 @@ export const projects: Project[] = [
   {
     title: "LudoPet",
     description:
-      "Plataforma para organizar animais disponíveis para adoção e facilitar o acompanhamento de cada etapa.",
+      "Trabalho em equipe de uma plataforma para organizar animais disponíveis para adoção e facilitar o acompanhamento de cada etapa.",
     image: "/projects/ludopet.svg",
     imageAlt: "Ilustração de uma pata em um cartão lavanda",
     category: "Aplicação web",
@@ -38,9 +38,9 @@ export const projects: Project[] = [
   {
     title: "Detector de Fake News",
     description:
-      "Pesquisa em PLN para detectar desinformação em português, comparando TF-IDF, Qwen com LoRA e BERTimbau.",
-    image: "/projects/fake-news.svg",
-    imageAlt: "Ilustração de análise de notícias e inteligência artificial",
+      "Trabalho em equipe sobre pesquisa em PLN para detectar desinformação em português, comparando TF-IDF, Qwen com LoRA e BERTimbau.",
+    image: "/projects/automation.svg",
+    imageAlt: "Símbolos de código em uma ilustração",
     category: "PLN & Machine Learning",
     technologies: ["Python", "Transformers", "BERTimbau", "Qwen", "LoRA"],
     repositoryUrl: "https://github.com/isaquesilvadata/pesquisa-fakenews-br",
