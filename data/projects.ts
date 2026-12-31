@@ -63,7 +63,7 @@ export const projects: Project[] = [
     image: "/projects/automation.svg",
     imageAlt: "Símbolo de código em um cartão pêssego",
     category: "Automação",
-    technologies: ["Python", "PyAutoGUI"],
+    technologies: ["Python", "PyAutoGUI", "Openpyxl"],
     repositoryUrl: "https://github.com/Renato682/Automa-o-python",
     demoUrl: "https://github.com/Renato682/Automa-o-python",
   },
